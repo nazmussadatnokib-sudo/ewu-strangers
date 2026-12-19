@@ -1,0 +1,17 @@
+{
+  "name": "ewu-strangers",
+  "version": "1.0.0",
+  "description": "Anonymous random chat for East West University students",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --env-file=.env server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}
