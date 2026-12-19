@@ -7,13 +7,14 @@ const { Server } = require('socket.io');
 /* ---------- Config (set these as environment variables) ---------- */
 const PORT = process.env.PORT || 3000;
 const SECRET = process.env.SECRET || crypto.randomBytes(32).toString('hex');
-const SESSION_TTL = 12 * 60 * 60 * 1000; // login valid for 12 hours
+const SESSION_TTL = 7 * 24 * 60 * 60 * 1000; // login valid for 7 days
+const GRACE_MS = 45 * 1000;                  // keep a chat alive this long after a connection drop
 const BAN_TIME = 24 * 60 * 60 * 1000;    // ban lasts 24 hours
 const REPORTS_TO_BAN = 3;                // distinct reporters needed
 const MAX_MSG_LEN = 500;
 
 /* ---------- In-memory state (resets when the server restarts) ---------- */
-const sessions = new Map();  // token -> { uid, exp }
+const pending = new Map();   // uid -> chat waiting for its owner to reconnect
 const bans = new Map();      // uid -> until (timestamp)
 const reports = new Map();   // uid -> Set(reporter uid)
 const ipHits = new Map();    // ip -> [timestamps]
@@ -29,6 +30,22 @@ function burst(socket, limit = 20) {
 
 const hmac = v => crypto.createHmac('sha256', SECRET).update(v).digest('hex');
 
+function makeToken(uid) {
+  const body = Buffer.from(JSON.stringify({ u: uid, e: Date.now() + SESSION_TTL })).toString('base64url');
+  return body + '.' + hmac('t.' + body);
+}
+function readToken(t) {
+  if (typeof t !== 'string') return null;
+  const [body, sig] = t.split('.');
+  if (!body || !sig) return null;
+  const good = hmac('t.' + body);
+  if (sig.length !== good.length || !crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(good))) return null;
+  try {
+    const d = JSON.parse(Buffer.from(body, 'base64url').toString());
+    return d.e > Date.now() ? d.u : null;
+  } catch { return null; }
+}
+
 /* ---------- App ---------- */
 const app = express();
 app.set('trust proxy', 1);
@@ -36,7 +53,7 @@ app.use(express.json({ limit: '2kb' }));
 app.get('/', (_req, res) => res.sendFile(path.join(__dirname, 'index.html')));
 
 const server = http.createServer(app);
-const io = new Server(server, { maxHttpBufferSize: 4e3 });
+const io = new Server(server, { maxHttpBufferSize: 4e3, pingInterval: 20000, pingTimeout: 30000 });
 
 function tooManyRequests(ip, limit = 30, windowMs = 15 * 60 * 1000) {
   const now = Date.now();
@@ -58,17 +75,15 @@ app.post('/api/join', (req, res) => {
   const uid = hmac(device);
   if ((bans.get(uid) || 0) > Date.now()) return res.status(403).json({ error: 'This device is temporarily blocked.' });
 
-  const token = crypto.randomBytes(32).toString('hex');
-  sessions.set(token, { uid, exp: Date.now() + SESSION_TTL });
-  res.json({ token });
+  res.json({ token: makeToken(uid) });
 });
 
 /* ---------- Real-time chat ---------- */
 io.use((socket, next) => {
-  const s = sessions.get(socket.handshake.auth && socket.handshake.auth.token);
-  if (!s || s.exp < Date.now()) return next(new Error('auth'));
-  if ((bans.get(s.uid) || 0) > Date.now()) return next(new Error('banned'));
-  socket.data.uid = s.uid;
+  const uid = readToken(socket.handshake.auth && socket.handshake.auth.token);
+  if (!uid) return next(new Error('auth'));
+  if ((bans.get(uid) || 0) > Date.now()) return next(new Error('banned'));
+  socket.data.uid = uid;
   socket.data.partner = null;
   socket.data.lastPartnerUid = null;
   socket.data.stamps = [];
@@ -117,9 +132,30 @@ function findPartner(socket) {
 }
 
 io.on('connection', socket => {
-  // one tab per account
-  for (const [id, s] of io.of('/').sockets) {
-    if (id !== socket.id && s.data.uid === socket.data.uid) { s.emit('replaced'); s.disconnect(true); }
+  const uid = socket.data.uid;
+  let resume = null;
+
+  // Same account connecting again (phone reconnecting, or a second tab): hand the chat over
+  for (const [id, other] of io.of('/').sockets) {
+    if (id !== socket.id && other.data.uid === uid) {
+      if (other.data.partner) resume = { oldId: id, partnerId: other.data.partner };
+      other.data.handedOver = true;
+      other.emit('replaced');
+      other.disconnect(true);
+    }
+  }
+  const p = pending.get(uid);
+  if (p) { clearTimeout(p.timer); pending.delete(uid); resume = resume || { oldId: p.oldId, partnerId: p.partnerId }; }
+
+  const partner = resume && io.of('/').sockets.get(resume.partnerId);
+  if (partner && partner.data.partner === resume.oldId) {
+    socket.data.partner = partner.id;
+    partner.data.partner = socket.id;
+    socket.data.lastPartnerUid = partner.data.uid;
+    socket.emit('resumed');
+    partner.emit('partner_back');
+  } else {
+    socket.emit('no_chat');
   }
   broadcastOnline();
 
@@ -189,15 +225,30 @@ io.on('connection', socket => {
     }
   });
 
-  socket.on('disconnect', () => {
-    detach(socket);
+  socket.on('disconnect', reason => {
+    removeFromQueue(socket);
+    if (!socket.data.handedOver) {
+      const pid = socket.data.partner;
+      const partner = pid && io.of('/').sockets.get(pid);
+      const dropped = ['transport close', 'ping timeout', 'transport error'].includes(reason);
+      if (partner && dropped) {
+        // connection dropped (screen lock, network change): give them time to come back
+        partner.emit('partner_away');
+        const timer = setTimeout(() => {
+          pending.delete(uid);
+          if (partner.data.partner === socket.id) { partner.data.partner = null; partner.emit('partner_left'); }
+        }, GRACE_MS);
+        pending.set(uid, { oldId: socket.id, partnerId: pid, timer });
+      } else {
+        detach(socket);
+      }
+    }
     broadcastOnline();
   });
 });
 
 setInterval(() => {
   const now = Date.now();
-  for (const [k, v] of sessions) if (v.exp < now) sessions.delete(k);
   for (const [k, v] of bans) if (v < now) bans.delete(k);
   for (const [k, v] of ipHits) if (!v.some(t => now - t < 15 * 60 * 1000)) ipHits.delete(k);
 }, 10 * 60 * 1000);

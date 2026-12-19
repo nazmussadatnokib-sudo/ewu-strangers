@@ -359,7 +359,9 @@ function announceSeen(id){
   if (document.visibilityState === 'visible') socket.emit('seen', id); else pendingSeen = id;
 }
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && pendingSeen && socket){ socket.emit('seen', pendingSeen); pendingSeen = null; }
+  if (document.visibilityState !== 'visible' || !socket) return;
+  if (!socket.connected) socket.connect();   // phone woke up: reconnect right away
+  else if (pendingSeen){ socket.emit('seen', pendingSeen); pendingSeen = null; }
 });
 $('#replyX').addEventListener('click', clearReply);
 log.addEventListener('click', e => { if (!e.target.closest('.m, .tray')) closeTray(); });
@@ -409,8 +411,13 @@ function openChat(token){
   socket = io({auth:{token}});
 
   socket.on('connect_error', err => {
-    localStorage.removeItem(KEY);
-    showLanding(err.message === 'banned' ? 'This device is temporarily blocked.' : 'Session expired. Tap Start chatting again.');
+    // only a bad login ends the session; network problems just retry by themselves
+    if (err.message === 'auth' || err.message === 'banned'){
+      localStorage.removeItem(KEY);
+      showLanding(err.message === 'banned' ? 'This device is temporarily blocked.' : 'Session expired. Tap Start chatting again.');
+    } else if (state === 'chatting' || state === 'searching'){
+      $('#tip').textContent = 'Connection problem. Reconnecting\u2026';
+    }
   });
   socket.on('online', n => $('#online').textContent = n);
   socket.on('searching', () => setState('searching'));
@@ -446,7 +453,18 @@ function openChat(token){
     if (reason === 'io server disconnect') return;
     if (state === 'chatting') addMsg('Connection lost. Reconnecting…', 'sys');
   });
-  socket.on('connect', () => { if (state === 'chatting' || state === 'searching') setState('idle'); });
+  socket.on('connect', () => { $('#tip').textContent = ''; });
+  socket.on('resumed', () => {
+    $('#tip').textContent = '';
+    if (state === 'chatting') addMsg('Reconnected.', 'sys');
+    else { setState('chatting'); addMsg('Reconnected to your chat.', 'sys'); }
+  });
+  socket.on('no_chat', () => {
+    if (state === 'chatting'){ addMsg('Connection lost. This chat has ended.', 'sys'); setState('ended'); }
+    else if (state === 'searching') setState('idle');
+  });
+  socket.on('partner_away', () => { $('#tip').textContent = 'Stranger lost connection. Waiting\u2026'; });
+  socket.on('partner_back', () => { $('#tip').textContent = ''; addMsg('Stranger is back.', 'sys'); });
   setState('idle');
 }
 
