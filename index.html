@@ -151,6 +151,62 @@ form.join .btn{width:100%}
 .step b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,#dc4433,#8f2318);color:#fff;font-family:var(--display);margin-bottom:12px}
 .step h3{font-family:var(--display);font-size:19px;margin-bottom:4px}
 .step p{color:var(--muted);font-size:15px}
+/* ---- friends + rules ---- */
+.tools{display:flex;gap:8px;flex:none}
+.icon{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid rgba(242,196,109,.38);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));color:var(--glow);display:inline-grid;place-items:center;cursor:pointer;transition:transform .15s,border-color .2s}
+.icon:hover:not(:disabled){border-color:rgba(242,196,109,.8);transform:translateY(-1px)}
+.icon:disabled{opacity:.35;cursor:not-allowed}
+.badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--brick);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.card{align-self:center;width:min(100%,320px);padding:14px;border:1px solid rgba(242,196,109,.4);border-radius:14px;background:rgba(242,196,109,.06);text-align:center}
+.card p{font-weight:600;margin-bottom:10px}
+.card .acts{display:flex;gap:8px}
+.card .acts .btn{flex:1;padding:9px 12px;font-size:15px;border-radius:10px}
+.sheet{position:fixed;inset:0;background:rgba(10,4,3,.72);display:flex;align-items:flex-end;justify-content:center;z-index:40}
+.sheet .box{width:100%;max-width:520px;max-height:80vh;max-height:80dvh;overflow:auto;background:var(--card);border:2px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(0,0,0,.6)}
+.sheet h2{font-family:var(--display);font-size:22px;display:flex;justify-content:space-between;align-items:center}
+.sheet .me{color:var(--muted);font-size:14px;margin:2px 0 6px}
+.sheet .note{color:var(--glow);font-size:14px;min-height:1.4em;margin-bottom:8px}
+.sheet .x{background:none;border:0;color:var(--muted);font-size:30px;line-height:1;cursor:pointer;padding:0 4px}
+.frow{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.frow .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:linear-gradient(180deg,#dc4433,#8f2318);color:#fff;flex:none}
+.frow .nm{flex:1;min-width:0}
+.frow .nm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frow .nm small{color:var(--muted);font-size:13px}
+.frow .nm small.on{color:#5fd08f}
+.frow .btn{padding:8px 16px;font-size:14px;border-radius:10px}
+.frow .rm{background:none;border:0;color:var(--muted);cursor:pointer;font-size:24px;padding:4px 6px;line-height:1}
+.empty{color:var(--muted);text-align:center;padding:22px 8px}
+.rules{width:100%;padding:20px 22px;border:1px solid rgba(242,196,109,.3);border-radius:16px;background:rgba(242,196,109,.05)}
+.rules h2{font-family:var(--display);font-size:20px;margin-bottom:8px;color:var(--glow)}
+.rules ul{padding-left:4px}
+.rules li{margin:7px 0 7px 18px;font-size:15px}
+.rules li b{color:var(--ink)}
+.rules p{color:var(--muted);font-size:14px;margin-top:10px}
+/* ---- new home ---- */
+.hdr-r{display:flex;align-items:center;gap:6px}
+.rbtn{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:var(--muted);font-weight:600;font-size:15px;cursor:pointer;padding:8px 10px;border-radius:10px}
+.rbtn:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+#landing{gap:0}
+.art{width:min(330px,78vw);margin:0 auto 4px}
+.art svg{width:100%;height:auto;display:block}
+.pill2{display:inline-block;padding:7px 16px;border:1px solid rgba(242,196,109,.35);border-radius:10px;background:rgba(242,196,109,.07);color:var(--glow);font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin:14px 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px;max-width:640px}
+.chip{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);padding:11px 18px;border-radius:999px;font-weight:600;font-size:16px;cursor:pointer;transition:border-color .2s,background .2s,transform .15s,box-shadow .2s}
+.chip:hover{border-color:rgba(242,196,109,.6);transform:translateY(-1px)}
+.chip.on{background:linear-gradient(180deg,#dc4433,#a82a1d);border-color:rgba(255,255,255,.22);color:#fff;box-shadow:0 8px 22px -10px rgba(220,68,51,.85)}
+.hint{color:var(--muted);font-size:15px;max-width:30em;margin:14px auto 0}
+.cta{margin-top:24px;min-width:260px;padding:18px 30px;font-size:19px;border-radius:16px}
+.tags{display:flex;gap:6px 18px;flex-wrap:wrap;justify-content:center;margin-top:22px;color:var(--muted);font-size:14px}
+.tags span::before{content:"\2022";margin-right:8px;color:var(--glow)}
+.chips.small{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:0;max-width:none;padding:10px 14px;gap:8px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.chips.small::-webkit-scrollbar{display:none}
+.chips.small .chip{flex:none;padding:7px 14px;font-size:14px}
+.confirm .flabel{display:block;font-weight:600;margin:0 0 8px}
+.field{width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:#150b0a;color:var(--ink);font-size:20px;text-align:center;letter-spacing:.06em}
+.field:focus{border-color:var(--glow);outline:none;box-shadow:0 0 0 3px rgba(242,196,109,.16)}
+.ferr{color:var(--danger);font-size:14px;min-height:1.4em;margin:8px 0 12px!important;font-weight:400!important}
+.rl{padding-left:4px;margin:6px 0 12px}
+.rl li{margin:8px 0 8px 18px;font-size:15px}
 footer{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 24px;max-width:600px;margin:0 auto}
 
 @media (max-width:620px){
@@ -164,34 +220,67 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 24px;m
 
 <header>
   <div class="logo"><span>EWU</span>Strangers</div>
-  <div class="online"><i class="dot"></i><span id="online">–</span> online</div>
+  <div class="hdr-r">
+    <button class="rbtn" id="rulesBtn" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg> Rules</button>
+    <div class="online"><i class="dot"></i><span id="online">–</span> online</div>
+  </div>
 </header>
 
 <!-- Landing -->
 <main id="landing">
   <section class="hero">
-    <span class="pill"><i class="dot"></i> Made for EWU students</span>
-    <h1>Talk to someone at EWU. <em>They won’t know who you are.</em></h1>
-    <p class="lead">A random chat made for EWU students. No names, no profiles, and messages are never saved.</p>
+    <div class="art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" role="img" aria-label="Two friendly chat bubbles">
+  <defs>
+    <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a70"/><stop offset="1" stop-color="#b52f21"/></linearGradient>
+    <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffeab8"/><stop offset="1" stop-color="#f2b84b"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#c8372a" stop-opacity=".38"/><stop offset="1" stop-color="#c8372a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="180" cy="128" r="125" fill="url(#glow)"/>
+  <g fill="#f2c46d" opacity=".9">
+    <path d="M52 60l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+    <path d="M318 112l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+    <circle cx="300" cy="40" r="3"/><circle cx="36" cy="150" r="2.5"/><circle cx="196" cy="236" r="2.5" fill="#ff8a70"/>
+  </g>
+  <!-- bubble A (brick red) -->
+  <g transform="rotate(-8 140 108)">
+    <path d="M84 150 L62 196 L130 160Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+    <rect x="52" y="46" width="184" height="120" rx="36" fill="#fff"/>
+    <rect x="57" y="51" width="174" height="110" rx="31" fill="url(#gA)"/>
+    <path d="M86 150 L68 188 L124 158Z" fill="url(#gA)"/>
+    <path d="M78 68q40-14 90-6" stroke="#fff" stroke-opacity=".45" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <ellipse cx="112" cy="100" rx="8" ry="12" fill="#2b1411"/><ellipse cx="170" cy="100" rx="8" ry="12" fill="#2b1411"/>
+    <ellipse cx="94" cy="122" rx="11" ry="6" fill="#ffb4a3" opacity=".7"/><ellipse cx="188" cy="122" rx="11" ry="6" fill="#ffb4a3" opacity=".7"/>
+    <path d="M124 124q17 16 34 0" stroke="#2b1411" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- bubble B (amber) -->
+  <g transform="rotate(6 262 170)">
+    <path d="M296 204 L322 244 L262 208Z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+    <rect x="196" y="118" width="140" height="96" rx="42" fill="#fff"/>
+    <rect x="201" y="123" width="130" height="86" rx="37" fill="url(#gB)"/>
+    <path d="M298 206 L316 236 L270 208Z" fill="url(#gB)"/>
+    <ellipse cx="246" cy="160" rx="6.5" ry="10.5" fill="#2b1411"/>
+    <path d="M280 160q8-9 17 0" stroke="#2b1411" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M250 182q14 14 30 0z" fill="#c8372a" stroke="#2b1411" stroke-width="4" stroke-linejoin="round"/>
+    <ellipse cx="230" cy="178" rx="9" ry="5" fill="#ff9b8a" opacity=".65"/><ellipse cx="308" cy="178" rx="9" ry="5" fill="#ff9b8a" opacity=".65"/>
+  </g>
+  <!-- small typing bubble -->
+  <rect x="98" y="214" width="74" height="42" rx="18" fill="#fff"/>
+  <rect x="102" y="218" width="66" height="34" rx="15" fill="#ffc6bb"/>
+  <circle cx="122" cy="235" r="4.5" fill="#fff"/><circle cx="135" cy="235" r="4.5" fill="#fff"/><circle cx="148" cy="235" r="4.5" fill="#fff"/>
+  <!-- paper plane -->
+  <path d="M286 52l46-18-16 50-10-18z" fill="#fff" opacity=".92"/><path d="M306 66l10-18" stroke="#c8372a" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <path d="M272 78q-22 4-26 24" stroke="#f2c46d" stroke-width="2" stroke-dasharray="3 5" fill="none" stroke-linecap="round"/>
+</svg></div>
+    <span class="pill2">Campus text chat</span>
+    <h1>One Campus.<br><em>A Thousand Stories.</em></h1>
+    <p class="lead">Meet someone new from the EWU community. No names. No profiles. Just conversations.</p>
 
-    <form class="join" id="joinForm" novalidate>
-      <label class="check" for="agree">
-        <input id="agree" type="checkbox">
-        <span>I am an EWU student and I will be respectful to everyone I meet.</span>
-      </label>
-      <button class="btn" id="joinBtn" type="submit" disabled>Start chatting</button>
-      <p class="err" id="err1" role="alert"></p>
-    </form>
+    <div class="chips" id="homeChips" role="radiogroup" aria-label="What are you here for?"></div>
+    <p class="hint">Topics are preferences, so we will find you someone either way. Single &amp; Mingle (18+) only matches Single &amp; Mingle.</p>
 
-    <p class="note">We keep only a scrambled ID of your device so people who get reported many times can be blocked.</p>
-  </section>
-
-  <div class="facade" id="facade" aria-hidden="true"></div>
-
-  <section class="steps">
-    <div class="step"><b>1</b><h3>Tick and start</h3><p>No sign up and no email. Just one tap.</p></div>
-    <div class="step"><b>2</b><h3>Get matched</h3><p>We pair you with a random EWU student.</p></div>
-    <div class="step"><b>3</b><h3>Say hi</h3><p>React, reply, or tap Next to meet someone new.</p></div>
+    <button class="btn cta" id="joinBtn" type="button">Start chatting</button>
+    <p class="err" id="err1" role="alert"></p>
+    <div class="tags"><span>Anonymous</span><span>No sign-up</span><span>Text only</span></div>
   </section>
 </main>
 
@@ -200,7 +289,12 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 24px;m
   <div class="panel">
     <div class="status">
       <div><span id="statusText">Ready</span><small id="statusSub">Anonymous. Nothing is saved.</small></div>
+      <div class="tools">
+        <button class="icon" id="addFriendBtn" type="button" aria-label="Add friend" title="Add friend" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></button>
+        <button class="icon" id="friendsBtn" type="button" aria-label="Friends" title="Friends"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="badge hidden" id="fcount">0</span></button>
+      </div>
     </div>
+    <div class="chips small" id="chatChips" role="radiogroup" aria-label="Topic"></div>
     <div id="log" aria-live="polite"></div>
     <div class="tip" id="tip"></div>
     <div class="replybar hidden" id="replybar"><div id="replyText"></div><button type="button" id="replyX" aria-label="Cancel reply">×</button></div>
@@ -223,6 +317,62 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 24px;m
     </div>
   </div>
 </section>
+
+<div class="sheet hidden" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="box">
+    <h2 id="sheetTitle">Friends <button class="x" id="sheetX" type="button" aria-label="Close">×</button></h2>
+    <p class="me" id="sheetMe"></p>
+    <p class="note" id="sheetNote" role="status"></p>
+    <div id="flist"></div>
+  </div>
+</div>
+<div class="confirm hidden" id="inviteDlg" role="dialog" aria-modal="true" aria-labelledby="inviteTitle">
+  <div class="box">
+    <p id="inviteTitle">A friend wants to chat</p>
+    <small>Accept to start a private chat with them.</small>
+    <div class="acts">
+      <button class="btn ghost" id="invNo" type="button">Decline</button>
+      <button class="btn" id="invYes" type="button">Accept</button>
+    </div>
+  </div>
+</div>
+
+<div class="confirm hidden" id="idDlg" role="dialog" aria-modal="true" aria-labelledby="idTitle">
+  <div class="box">
+    <p id="idTitle">Confirm you are an EWU student</p>
+    <small>Your ID never leaves your phone. We do not send or store it. It is only checked here to see that it looks like an EWU ID.</small>
+    <label class="flabel" for="idInput">Your Student ID</label>
+    <input class="field" id="idInput" type="text" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="2024-1-60-123">
+    <p class="ferr" id="idErr" role="alert"></p>
+    <div class="acts">
+      <button class="btn ghost" id="idNo" type="button">Cancel</button>
+      <button class="btn" id="idYes" type="button" disabled>Continue</button>
+    </div>
+  </div>
+</div>
+<div class="confirm hidden" id="ageDlg" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+  <div class="box">
+    <p id="ageTitle">Single &amp; Mingle is for adults</p>
+    <small>Please confirm you are 18 or older. You will only be matched with other adults who picked this topic.</small>
+    <div class="acts">
+      <button class="btn ghost" id="ageNo" type="button">I am under 18</button>
+      <button class="btn" id="ageYes" type="button">I am 18+</button>
+    </div>
+  </div>
+</div>
+<div class="confirm hidden" id="rulesDlg" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+  <div class="box">
+    <p id="rulesTitle">Rules</p>
+    <ul class="rl">
+      <li><b>No gali or slang.</b> Blocked for 3 to 4 hours, or 1 day if it is really bad.</li>
+      <li><b>No phone or ID numbers.</b> Blocked for 1 day.</li>
+      <li><b>No social media links or IDs</b> (Facebook, Instagram, WhatsApp and so on). Blocked for 1 day.</li>
+      <li>Breaking a rule again within a day means a 1 day block.</li>
+    </ul>
+    <small>Blocks are automatic. We only keep a scrambled ID of your device so blocks work. To stay in touch, tap the add friend icon in a chat.</small>
+    <div class="acts"><button class="btn" id="rulesOk" type="button">Got it</button></div>
+  </div>
+</div>
 
 <footer>Made by Nazmus Sadat Nakib | Law-34<br>Never share passwords, financial details, your address or private photos. EWU Strangers is an independent student project and is not run by East West University.</footer>
 
@@ -248,27 +398,98 @@ function deviceId(){
   }
   return d;
 }
+function banMessage(info){
+  const left = info && info.until ? Math.max(1, Math.ceil((info.until - Date.now()) / 3600000)) : 0;
+  return 'You are blocked' + (info && info.reason ? ' (' + info.reason + ')' : '') +
+    (left ? ' for about ' + left + (left === 1 ? ' more hour.' : ' more hours.') : '.');
+}
 function showLanding(msg){
   $('#chat').classList.add('hidden');
   $('#landing').classList.remove('hidden');
   $('footer').classList.remove('hidden');
   $('#err1').textContent = msg || '';
 }
-$('#agree').addEventListener('change', e => { $('#joinBtn').disabled = !e.target.checked; });
-$('#joinForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  if (!$('#agree').checked) return;
+/* ----- topics (filter) ----- */
+const TOPICS = [['random','Random'],['adda','Chill & Adda'],['study','Study'],['friends','Make Friends'],['deep','Deep Talk'],['mingle','Single & Mingle']];
+let interest = localStorage.getItem('ewus_interest') || 'random', pendingTopic = null;
+if (!TOPICS.some(t => t[0] === interest) || (interest === 'mingle' && localStorage.getItem('ewus_adult') !== '1')) interest = 'random';
+const topicName = id => (TOPICS.find(t => t[0] === id) || TOPICS[0])[1];
+function renderChips(){
+  ['#homeChips', '#chatChips'].forEach(sel => {
+    const box = $(sel); box.replaceChildren();
+    TOPICS.forEach(([id, label]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+      b.className = 'chip' + (id === interest ? ' on' : '');
+      b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(id === interest));
+      b.onclick = () => pickTopic(id);
+      box.appendChild(b);
+    });
+  });
+  $('#statusSub').textContent = 'Topic: ' + topicName(interest) + '. Anonymous, nothing is saved.';
+}
+function pickTopic(id){
+  if (id === 'mingle' && localStorage.getItem('ewus_adult') !== '1'){ pendingTopic = id; $('#ageDlg').classList.remove('hidden'); $('#ageNo').focus(); return; }
+  setTopic(id);
+}
+function setTopic(id){
+  interest = id; localStorage.setItem('ewus_interest', id); renderChips();
+  if (socket && state === 'searching') find();   // restart the search with the new topic
+}
+$('#ageNo').addEventListener('click', () => { pendingTopic = null; $('#ageDlg').classList.add('hidden'); });
+$('#ageYes').addEventListener('click', () => {
+  localStorage.setItem('ewus_adult', '1'); $('#ageDlg').classList.add('hidden');
+  if (pendingTopic) setTopic(pendingTopic); pendingTopic = null;
+});
+
+/* ----- student ID check (done on the phone only, nothing is sent or stored) ----- */
+const ID_KEY = 'ewus_verified';
+function digitsOf(v){ return String(v).replace(/\D/g, '').slice(0, 10); }
+function formatId(v){
+  const d = digitsOf(v), parts = [d.slice(0,4), d.slice(4,5), d.slice(5,7), d.slice(7,10)];
+  return parts.filter(Boolean).join('-');
+}
+function validId(v){
+  const d = digitsOf(v);
+  if (d.length !== 10) return false;
+  const year = +d.slice(0,4), sem = +d[4];
+  return year >= 2000 && year <= new Date().getFullYear() && sem >= 1 && sem <= 3;
+}
+function openId(){ $('#idInput').value = ''; $('#idErr').textContent = ''; $('#idYes').disabled = true; $('#idDlg').classList.remove('hidden'); $('#idInput').focus(); }
+function closeId(){ $('#idDlg').classList.add('hidden'); $('#idInput').value = ''; }
+$('#idInput').addEventListener('input', e => {
+  e.target.value = formatId(e.target.value);
+  $('#idYes').disabled = !validId(e.target.value);
+  $('#idErr').textContent = '';
+});
+$('#idNo').addEventListener('click', closeId);
+$('#idYes').addEventListener('click', () => {
+  if (!validId($('#idInput').value)){ $('#idErr').textContent = 'That does not look like an EWU ID. Use the format 2024-1-60-123.'; return; }
+  localStorage.setItem(ID_KEY, '1');   // only a yes/no flag is kept, never the ID
+  closeId(); doJoin();
+});
+$('#idInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('#idYes').click(); });
+
+$('#rulesBtn').addEventListener('click', () => { $('#rulesDlg').classList.remove('hidden'); $('#rulesOk').focus(); });
+$('#rulesOk').addEventListener('click', () => $('#rulesDlg').classList.add('hidden'));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') ['#idDlg', '#ageDlg', '#rulesDlg'].forEach(s => $(s).classList.add('hidden'));
+});
+
+$('#joinBtn').addEventListener('click', () => {
   $('#err1').textContent = '';
+  if (localStorage.getItem(ID_KEY) === '1') doJoin(); else openId();
+});
+async function doJoin(){
   const btn = $('#joinBtn'); btn.disabled = true;
   try {
     const r = await fetch('/api/join', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({device: deviceId()})});
     const data = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(data.error || 'Something went wrong. Try again.');
+    if (!r.ok) throw new Error(data.error === 'blocked' ? banMessage(data) : (data.error || 'Something went wrong. Try again.'));
     localStorage.setItem(KEY, data.token);
     openChat(data.token);
   } catch (err) { $('#err1').textContent = err.message; }
-  btn.disabled = !$('#agree').checked;
-});
+  btn.disabled = false;
+}
 
 /* ---------- chat ---------- */
 const log = $('#log');
@@ -375,6 +596,8 @@ function setState(s){
   $('#sendMsg').disabled = !chatting;
   $('#nextBtn').textContent = chatting || s === 'searching' ? 'Next person' : 'Find someone';
   $('#tip').textContent = '';
+  if (s === 'idle' || s === 'searching'){ chatFriend = false; friendPending = false; friendDone = false; friendNo = false; }
+  updateTools();
   if (s === 'idle'){
     $('#statusText').textContent = 'Not in a chat';
     clearLog();
@@ -395,13 +618,79 @@ function setState(s){
     $('#statusText').textContent = 'Connected to a stranger';
     clearLog();
     addMsg('You are connected. Say hi!', 'sys');
+    addMsg('Rules: no gali, phone numbers or social media links. Breaking them blocks you automatically.', 'sys');
     $('#msg').focus();
   }
   if (s === 'ended'){
     $('#statusText').textContent = 'Chat ended';
   }
 }
-function find(){ socket.emit('find'); setState('searching'); }
+function find(){ socket.emit('find', {interest, adult: localStorage.getItem('ewus_adult') === '1'}); setState('searching'); }
+
+/* ----- friends ----- */
+let chatFriend = false, friendPending = false, friendDone = false, friendNo = false;
+let friendsData = {me:'', list:[]}, sheetTimer = null;
+
+function updateTools(){
+  const b = $('#addFriendBtn');
+  b.disabled = !(state === 'chatting' && !chatFriend && !friendDone && !friendPending && !friendNo);
+  b.title = chatFriend || friendDone ? 'Already friends' : friendPending ? 'Request sent' : friendNo ? 'Request declined' : 'Add friend';
+  const n = friendsData.list.length, badge = $('#fcount');
+  badge.textContent = n; badge.classList.toggle('hidden', n === 0);
+}
+function addCard(text, buttons){
+  const c = document.createElement('div'); c.className = 'card';
+  const p = document.createElement('p'); p.textContent = text; c.appendChild(p);
+  const acts = document.createElement('div'); acts.className = 'acts';
+  buttons.forEach(([label, cls, fn]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + cls; b.textContent = label;
+    b.onclick = () => { c.remove(); fn(); };
+    acts.appendChild(b);
+  });
+  c.appendChild(acts); log.appendChild(c); log.scrollTop = log.scrollHeight;
+}
+function renderFriends(){
+  $('#sheetMe').textContent = friendsData.me ? 'Your anonymous name: ' + friendsData.me : '';
+  const box = $('#flist'); box.replaceChildren();
+  if (!friendsData.list.length){
+    const e = document.createElement('p'); e.className = 'empty';
+    e.textContent = 'No friends yet. In a chat, tap the add friend icon. If the other person accepts, they show up here.';
+    box.appendChild(e); return;
+  }
+  const canChat = state === 'idle' || state === 'ended';
+  friendsData.list.forEach(f => {
+    const row = document.createElement('div'); row.className = 'frow';
+    const av = document.createElement('div'); av.className = 'av'; av.textContent = f.alias[0];
+    const nm = document.createElement('div'); nm.className = 'nm';
+    const b = document.createElement('b'); b.textContent = f.alias;
+    const sm = document.createElement('small'); sm.textContent = f.online ? (f.busy ? 'Busy in a chat' : 'Online') : 'Offline';
+    if (f.online && !f.busy) sm.className = 'on';
+    nm.append(b, sm);
+    const chat = document.createElement('button'); chat.type = 'button'; chat.className = 'btn'; chat.textContent = 'Chat';
+    chat.disabled = !(f.online && !f.busy && canChat);
+    chat.title = canChat ? '' : 'Finish your current chat first';
+    chat.onclick = () => { $('#sheetNote').textContent = ''; socket.emit('friend_chat', f.pid); };
+    const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'rm'; rm.textContent = '\u00d7';
+    rm.setAttribute('aria-label', 'Remove ' + f.alias);
+    rm.onclick = () => { if (confirm('Remove ' + f.alias + ' from your friends?')) socket.emit('friend_remove', f.pid); };
+    row.append(av, nm, chat, rm); box.appendChild(row);
+  });
+}
+function openSheet(){
+  $('#sheetNote').textContent = '';
+  $('#sheet').classList.remove('hidden');
+  socket.emit('friends_get'); renderFriends();
+  clearInterval(sheetTimer); sheetTimer = setInterval(() => socket.emit('friends_get'), 8000);
+}
+function closeSheet(){ $('#sheet').classList.add('hidden'); clearInterval(sheetTimer); }
+function hideInvite(){ $('#inviteDlg').classList.add('hidden'); }
+$('#addFriendBtn').addEventListener('click', () => { if (state === 'chatting') socket.emit('friend_request'); });
+$('#friendsBtn').addEventListener('click', openSheet);
+$('#sheetX').addEventListener('click', closeSheet);
+$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
+$('#invYes').addEventListener('click', () => { hideInvite(); socket.emit('invite_respond', true); });
+$('#invNo').addEventListener('click', () => { hideInvite(); socket.emit('invite_respond', false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
 function openChat(token){
   $('#landing').classList.add('hidden');
@@ -414,14 +703,48 @@ function openChat(token){
     // only a bad login ends the session; network problems just retry by themselves
     if (err.message === 'auth' || err.message === 'banned'){
       localStorage.removeItem(KEY);
-      showLanding(err.message === 'banned' ? 'This device is temporarily blocked.' : 'Session expired. Tap Start chatting again.');
+      showLanding(err.message === 'banned' ? banMessage(err.data) : 'Session expired. Tap Start chatting again.');
     } else if (state === 'chatting' || state === 'searching'){
       $('#tip').textContent = 'Connection problem. Reconnecting\u2026';
     }
   });
   socket.on('online', n => $('#online').textContent = n);
   socket.on('searching', () => setState('searching'));
-  socket.on('matched', () => setState('chatting'));
+  socket.on('matched', d => {
+    chatFriend = !!(d && d.friend); friendPending = false; friendNo = false; friendDone = chatFriend;
+    closeSheet(); hideInvite();
+    setState('chatting');
+    if (chatFriend) addMsg('You are chatting with your friend ' + (d.alias || '') + '.', 'sys');
+  });
+  socket.on('friends', d => {
+    friendsData = d && Array.isArray(d.list) ? d : {me:'', list:[]};
+    updateTools();
+    if (!$('#sheet').classList.contains('hidden')) renderFriends();
+  });
+  socket.on('friend_request', d => {
+    if (state !== 'chatting') return;
+    addCard((d && d.alias ? d.alias : 'The stranger') + ' wants to be friends.', [
+      ['Not now', 'ghost', () => socket.emit('friend_respond', false)],
+      ['Accept', '', () => socket.emit('friend_respond', true)]
+    ]);
+  });
+  socket.on('friend_status', d => {
+    if (!d) return;
+    if (d.state === 'pending'){ friendPending = true; addMsg('Friend request sent.', 'sys'); }
+    if (d.state === 'friends'){ friendDone = true; friendPending = false; addMsg('You are now friends with ' + (d.alias || 'this person') + '. Find them in your Friends list.', 'sys'); }
+    if (d.state === 'declined'){ friendPending = false; friendNo = true; addMsg('The friend request was not accepted.', 'sys'); }
+    if (d.state === 'full'){ friendPending = false; addMsg('A friend list is full (50 friends max).', 'sys'); }
+    updateTools();
+  });
+  socket.on('invite', d => {
+    $('#inviteTitle').textContent = (d && d.alias ? d.alias : 'A friend') + ' wants to chat';
+    $('#inviteDlg').classList.remove('hidden'); $('#invNo').focus();
+  });
+  socket.on('invite_cancel', hideInvite);
+  socket.on('invite_result', d => {
+    const text = {sent:'Invite sent. Waiting for them to accept\u2026', offline:'They are offline right now.', busy:'They are busy in another chat.', declined:'They declined the chat.', expired:'No answer. The invite expired.'};
+    $('#sheetNote').textContent = d && text[d.reason] ? text[d.reason] : '';
+  });
   socket.on('msg', m => {
     if (!m || typeof m.id !== 'string' || typeof m.text !== 'string' || msgs.has(m.id)) return;
     clearTimeout(partnerTyping); $('#tip').textContent = '';
@@ -439,15 +762,15 @@ function openChat(token){
     clearTimeout(partnerTyping);
     if (on) partnerTyping = setTimeout(() => $('#tip').textContent = '', 4000);
   });
-  socket.on('partner_left', () => {
-    addMsg('The stranger left the chat.', 'sys');
+  socket.on('partner_left', d => {
+    addMsg(d && d.removed ? 'The stranger was removed for breaking the rules.' : 'The stranger left the chat.', 'sys');
     setState('ended');
   });
   socket.on('reported', () => {
     addMsg('Reported. Thank you for keeping this space safe.', 'sys');
     setState('ended');
   });
-  socket.on('banned', () => { localStorage.removeItem(KEY); showLanding('This device was blocked after multiple reports.'); });
+  socket.on('banned', d => { localStorage.removeItem(KEY); showLanding(banMessage(d)); });
   socket.on('replaced', () => { showLanding('EWU Strangers is open in another tab. Close it to use this one.'); });
   socket.on('disconnect', reason => {
     if (reason === 'io server disconnect') return;
@@ -496,6 +819,7 @@ $('#confirm').addEventListener('click', e => { if (e.target.id === 'confirm') hi
 document.addEventListener('keydown', e => { if (e.key === 'Escape') hideConfirm(); });
 
 /* ---------- boot ---------- */
+renderChips();
 (function(){
   const f = $('#facade'); if (!f) return;
   for (let i = 0; i < 36; i++){
